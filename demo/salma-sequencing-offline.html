@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وَرَقَةٌ خَضْرَاءُ — نَشَاطُ تَرْتِيبِ الْأَحْدَاثِ (الصف الثاني)</title>
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --surface: #ffffff;
+      --surface-soft: #f1f7f2;
+      --ink: #1f2a24;
+      --muted: #526359;
+      --primary: #266b47;
+      --primary-dark: #1b4f34;
+      --accent: #d97724;
+      --accent-soft: #fff4e8;
+      --border: #d7e2da;
+      --success-bg: #e7f6ec;
+      --success-border: #2e8555;
+      --hint-bg: #fff8e6;
+      --hint-border: #d98a1f;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(27, 79, 52, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Zain", "Geeza Pro", "Tahoma", "Arial", sans-serif;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .badge.offline {
+      background: var(--accent-soft);
+      color: #8c480a;
+      border-color: #f3cfa8;
+    }
+
+    h1 {
+      margin: 4px 0 4px;
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      line-height: 1.4;
+    }
+
+    .goal-line {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .step-banner {
+      background: linear-gradient(135deg, #266b47, #1e5638);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .step-banner p {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .step-indicator {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .event-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .event-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .event-card.selected {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .event-card.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .order-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px dashed var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: #ffffff;
+    }
+
+    .event-card.selected .order-pill,
+    .event-card.correct .order-pill {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .svg-box {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: #f5f9f6;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin-top: 8px;
+    }
+
+    .event-text {
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 2;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .sequence-tray {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .sequence-tray h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .slots {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slot {
+      min-height: 76px;
+      border: 2px dashed #b9cec0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #fbfdfb;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .slot-num {
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .slot-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slot-placeholder {
+      color: #7d8f84;
+      font-size: 0.96rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    button.btn {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    button.btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-teacher {
+      margin-inline-start: auto;
+      background: var(--accent-soft);
+      color: #7d3e07;
+      border-color: #f0c99d;
+    }
+
+    .feedback {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.hint {
+      background: var(--hint-bg);
+      border: 2px solid var(--hint-border);
+      color: #6b4308;
+    }
+
+    .feedback.success {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      color: #164b2e;
+    }
+
+    .spaced-review {
+      background: #f0f6ff;
+      border: 2px solid #9dc0eb;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .spaced-review h3 {
+      margin: 0 0 6px;
+      color: #1c4a7d;
+      font-size: 1.1rem;
+    }
+
+    .spaced-review p {
+      margin: 0;
+      color: #243b55;
+      font-size: 1rem;
+    }
+
+    .teacher-panel {
+      background: var(--surface);
+      border: 2px solid #e7c7a2;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 16px;
+    }
+
+    .teacher-panel h2 {
+      margin: 0 0 10px;
+      color: #7d3e07;
+      font-size: 1.25rem;
+    }
+
+    .teacher-panel ol,
+    .teacher-panel ul {
+      margin: 8px 0 14px;
+      padding-inline-start: 22px;
+    }
+
+    .teacher-note {
+      background: #faf7f2;
+      border-right: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: #4a3a28;
+    }
+
+    .print-only-header {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .step-banner,
+      .actions,
+      .feedback,
+      .sequence-tray,
+      .teacher-panel,
+      .badge.offline {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block;
+        border: 1.5px solid #222;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+      }
+
+      header.hero {
+        box-shadow: none;
+        border: 1.5px solid #222;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .event-card {
+        flex-direction: row;
+        text-align: right;
+        box-shadow: none;
+        border: 1.5px solid #222;
+        padding: 12px 16px;
+        page-break-inside: avoid;
+      }
+
+      .order-pill {
+        position: static;
+        flex: 0 0 42px;
+        height: 42px;
+        border: 2px solid #222;
+        background: #ffffff !important;
+        color: transparent !important;
+      }
+
+      .svg-box {
+        width: 78px;
+        height: 78px;
+        flex: 0 0 78px;
+        margin-top: 0;
+      }
+
+      .spaced-review {
+        border: 1.5px solid #222;
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="badge">اللغة العربية — الصف الثاني الأساسي</span>
+          <span class="badge">المنهاج الأردني (NCCD ص 103)</span>
+          <span class="badge offline">يعمل دون إنترنت 100%</span>
+        </div>
+        <h1>قِصَّةُ «وَرَقَةٌ خَضْرَاءُ» — رَتِّبِ الْأَحْدَاثَ</h1>
+        <p class="goal-line">الهدف: أن يرتّب الطالب ثلاثة أحداث بحسب تسلسلها الزمني في القصة.</p>
+      </div>
+    </header>
+
+    <section class="print-only-header" aria-hidden="true">
+      <strong>ورقة عمل صفّية للطباعة:</strong>
+      اقْرَأِ الْبِطَاقَاتِ الثَّلَاثَ، ثُمَّ اكْتُبِ الرَّقْمَ (١، ٢، ٣) فِي الدَّائِرَةِ بِحَسَبِ تَسَلْسُلِهَا الزَّمَنِيِّ فِي الْقِصَّةِ.
+    </section>
+
+    <section class="step-banner" aria-live="polite">
+      <p id="step-prompt">الْخُطْوَةُ الْأُولَى: اِضْغَطْ عَلَى الْحَدَثِ الَّذِي وَقَعَ أَوَّلًا فِي الْقِصَّةِ.</p>
+      <span class="step-indicator" id="step-indicator">تمّ اختيار 0 من 3</span>
+    </section>
+
+    <section class="cards-grid" id="cards-grid" aria-label="بطاقات أحداث القصة">
+      <!-- البطاقات مرتبة مبدئيًا بشكل مبعثر (3 ثم 1 ثم 2) -->
+      <button type="button" class="event-card" data-event-id="3" aria-pressed="false">
+        <span class="order-pill" aria-hidden="true">؟</span>
+        <div class="svg-box" aria-hidden="true">
+          <!-- رسم SVG محلي: ورقة خضراء صغيرة تنبت من التراب -->
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect x="10" y="72" width="80" height="18" rx="8" fill="#8b5e3c" />
+            <path d="M50 72 C50 56, 50 48, 50 40" stroke="#2f7d4d" stroke-width="5" stroke-linecap="round" fill="none" />
+            <path d="M50 46 C34 42, 26 28, 34 20 C46 20, 52 32, 50 46 Z" fill="#4caf6a" stroke="#266b47" stroke-width="2.5" />
+            <path d="M50 48 C66 44, 74 30, 66 22 C54 22, 48 34, 50 48 Z" fill="#66c27f" stroke="#266b47" stroke-width="2.5" />
+            <circle cx="80" cy="20" r="8" fill="#f7c948" />
+          </svg>
+        </div>
+        <p class="event-text">بَعْدَ أَيَّامٍ، رَأَتْ سَلْمَى وَرَقَةً خَضْرَاءَ صَغِيرَةً.</p>
+      </button>
+
+      <button type="button" class="event-card" data-event-id="1" aria-pressed="false">
+        <span class="order-pill" aria-hidden="true">؟</span>
+        <div class="svg-box" aria-hidden="true">
+          <!-- رسم SVG محلي: وضع البذرة في التراب -->
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect x="10" y="66" width="80" height="24" rx="10" fill="#8b5e3c" />
+            <path d="M35 66 Q50 56 65 66" fill="#6f472b" />
+            <ellipse cx="50" cy="54" rx="10" ry="14" transform="rotate(-18 50 54)" fill="#d8a25e" stroke="#7a4f1f" stroke-width="2.5" />
+            <path d="M50 22 L50 36" stroke="#266b47" stroke-width="4" stroke-linecap="round" />
+            <path d="M43 30 L50 37 L57 30" fill="none" stroke="#266b47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="event-text">وَضَعَتْ سَلْمَى بَذْرَةً فِي التُّرَابِ.</p>
+      </button>
+
+      <button type="button" class="event-card" data-event-id="2" aria-pressed="false">
+        <span class="order-pill" aria-hidden="true">؟</span>
+        <div class="svg-box" aria-hidden="true">
+          <!-- رسم SVG محلي: سقاية البذرة بقليل من الماء -->
+          <svg viewBox="0 0 100 100" width="84" height="84">
+            <rect x="10" y="74" width="80" height="16" rx="8" fill="#8b5e3c" />
+            <rect x="46" y="22" width="32" height="22" rx="6" fill="#4b9cd3" stroke="#235f8a" stroke-width="2.5" />
+            <path d="M46 30 L28 38 L31 44 L46 37 Z" fill="#4b9cd3" stroke="#235f8a" stroke-width="2" />
+            <path d="M78 26 C87 26, 87 40, 78 40" fill="none" stroke="#235f8a" stroke-width="3" />
+            <path d="M26 50 C26 50, 21 58, 26 62 C31 58, 26 50, 26 50 Z" fill="#3fa9f5" />
+            <path d="M38 56 C38 56, 33 64, 38 68 C43 64, 38 56, 38 56 Z" fill="#3fa9f5" />
+            <path d="M50 52 C50 52, 45 60, 50 64 C55 60, 50 52, 50 52 Z" fill="#3fa9f5" />
+          </svg>
+        </div>
+        <p class="event-text">ثُمَّ سَقَتْهَا بِقَلِيلٍ مِنَ الْمَاءِ.</p>
+      </button>
+    </section>
+
+    <section class="sequence-tray" aria-label="الترتيب الذي اختاره الطالب">
+      <h2>تَرْتِيبِي الزَّمَنِيُّ:</h2>
+      <div class="slots">
+        <div class="slot" id="slot-1">
+          <span class="slot-num">١</span>
+          <span class="slot-placeholder">اِخْتَرِ الْحَدَثَ الْأَوَّلَ</span>
+        </div>
+        <div class="slot" id="slot-2">
+          <span class="slot-num">٢</span>
+          <span class="slot-placeholder">اِخْتَرِ الْحَدَثَ الثَّانِيَ</span>
+        </div>
+        <div class="slot" id="slot-3">
+          <span class="slot-num">٣</span>
+          <span class="slot-placeholder">اِخْتَرِ الْحَدَثَ الثَّالِثَ</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="check-btn">تَحَقَّقْ مِنْ تَرْتِيبِي</button>
+      <button type="button" class="btn btn-secondary" id="reset-btn">إِعَادَةُ الْمُحَاوَلَةِ</button>
+      <button type="button" class="btn btn-secondary" id="print-btn">طِبَاعَةُ وَرَقَةِ الْعَمَلِ</button>
+      <button
+        type="button"
+        class="btn btn-teacher"
+        id="teacher-toggle"
+        aria-controls="teacher-key"
+        aria-expanded="false"
+      >
+        مِفْتَاحُ الْمُعَلِّمِ وَالدَّلِيلُ
+      </button>
+    </div>
+
+    <div class="feedback" id="feedback-box" role="status" aria-live="polite"></div>
+
+    <section class="spaced-review" id="spaced-review">
+      <h3>بِطَاقَةُ الْمُرَاجَعَةِ الْمُتَبَاعِدَةِ (لِلْيَوْمِ التَّالِي — دَقِيقَةٌ وَاحِدَةٌ)</h3>
+      <p>
+        غَدًا فِي بِدَايَةِ الْحِصَّةِ، اسْأَلِ الطَّلَبَةَ شَفَوِيًّا دُونَ النَّظَرِ إِلَى الْكِتَابِ:
+        «بِكَلِمَاتِكَ الْخَاصَّةِ، مَاذَا فَعَلَتْ سَلْمَى أَوَّلًا؟ ثُمَّ مَاذَا فَعَلَتْ؟ وَمَاذَا رَأَتْ بَعْدَ أَيَّامٍ؟»
+      </p>
+    </section>
+
+    <section class="teacher-panel" id="teacher-key" hidden>
+      <h2>مِفْتَاحُ الْمُعَلِّمِ وَالدَّلِيلُ النَّصِّيُّ (مَخْفِيٌّ عَنِ الطِّفْلِ افْتِرَاضِيًّا)</h2>
+      <ol>
+        <li>
+          <strong>الحدث الأول:</strong> «وَضَعَتْ سَلْمَى بَذْرَةً فِي التُّرَابِ.»
+          <br /><em>الدليل:</em> بداية الزراعة؛ لا يمكن سقاية البذرة أو ظهور الورقة قبل وضع البذرة في التراب.
+        </li>
+        <li>
+          <strong>الحدث الثاني:</strong> «ثُمَّ سَقَتْهَا بِقَلِيلٍ مِنَ الْمَاءِ.»
+          <br /><em>الدليل:</em> أداة الربط الزمني «ثُمَّ» تدلّ على الترتيب والتعاقب بعد وضع البذرة.
+        </li>
+        <li>
+          <strong>الحدث الثالث:</strong> «بَعْدَ أَيَّامٍ، رَأَتْ سَلْمَى وَرَقَةً خَضْرَاءَ صَغِيرَةً.»
+          <br /><em>الدليل:</em> العبارة الزمنية «بَعْدَ أَيَّامٍ» تدلّ على النتيجة النهائية بعد مرور وقت.
+        </li>
+      </ol>
+      <ul>
+        <li><strong>دعم القراءة الموجَّه:</strong> شجّع الطفل على الإشارة إلى الكلمات المفتاحية («بَذْرَةً»، «ثُمَّ»، «بَعْدَ أَيَّامٍ») والاستعانة بالرسم المرافق.</li>
+        <li><strong>التحدّي الإثرائي:</strong> اطلب من الطالب اقتراح حدث رابع منطقي قد يحدث بعد أسبوعين باستخدام عبارة «بَعْدَ ذَلِكَ».</li>
+      </ul>
+      <div class="teacher-note">
+        <strong>ملاحظة تربوية (المعيار 1 و3):</strong> يتجنّب هذا النشاط الأسئلة الجانبية (مثل تذكّر لون الورقة فقط)، ويطبّق التلميح السقراطي اللطيف عند الخطأ بدل كشف الإجابة فورًا. كما يعمل محليًا بالكامل دون جمع أي بيانات شخصية للطلبة.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const arabicDigits = ["١", "٢", "٣"];
+      const stepPrompts = [
+        "الْخُطْوَةُ الْأُولَى: اِضْغَطْ عَلَى الْحَدَثِ الَّذِي وَقَعَ أَوَّلًا فِي الْقِصَّةِ.",
+        "الْخُطْوَةُ الثَّانِيَةُ: مُمْتَازٌ! أَيُّ حَدَثٍ جَاءَ ثَانِيًا بَعْدَ ذَلِكَ؟",
+        "الْخُطْوَةُ الثَّالِثَةُ: أَيُّ حَدَثٍ وَقَعَ فِي النِّهَايَةِ؟",
+        "رَائِعٌ! اِضْغَطْ عَلَى «تَحَقَّقْ مِنْ تَرْتِيبِي» لِنُرَاجِعَ مَعًا."
+      ];
+
+      const eventTexts = {
+        "1": "وَضَعَتْ سَلْمَى بَذْرَةً فِي التُّرَابِ.",
+        "2": "ثُمَّ سَقَتْهَا بِقَلِيلٍ مِنَ الْمَاءِ.",
+        "3": "بَعْدَ أَيَّامٍ، رَأَتْ سَلْمَى وَرَقَةً خَضْرَاءَ صَغِيرَةً."
+      };
+
+      let selectedOrder = [];
+      let hintAttempts = 0;
+
+      const cards = Array.from(document.querySelectorAll(".event-card"));
+      const stepPromptEl = document.getElementById("step-prompt");
+      const stepIndicatorEl = document.getElementById("step-indicator");
+      const feedbackBox = document.getElementById("feedback-box");
+      const checkBtn = document.getElementById("check-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const printBtn = document.getElementById("print-btn");
+      const teacherToggle = document.getElementById("teacher-toggle");
+      const teacherKey = document.getElementById("teacher-key");
+
+      function renderState() {
+        cards.forEach((card) => {
+          const id = card.dataset.eventId;
+          const idx = selectedOrder.indexOf(id);
+          const pill = card.querySelector(".order-pill");
+
+          card.classList.remove("correct");
+          if (idx !== -1) {
+            card.classList.add("selected");
+            card.setAttribute("aria-pressed", "true");
+            pill.textContent = arabicDigits[idx];
+          } else {
+            card.classList.remove("selected");
+            card.setAttribute("aria-pressed", "false");
+            pill.textContent = "؟";
+          }
+        });
+
+        for (let i = 0; i < 3; i++) {
+          const slot = document.getElementById("slot-" + (i + 1));
+          const id = selectedOrder[i];
+          if (id) {
+            slot.classList.add("filled");
+            slot.innerHTML =
+              '<span class="slot-num">' +
+              arabicDigits[i] +
+              '</span><span class="slot-text">' +
+              eventTexts[id] +
+              "</span>";
+          } else {
+            slot.classList.remove("filled");
+            const placeholders = [
+              "اِخْتَرِ الْحَدَثَ الْأَوَّلَ",
+              "اِخْتَرِ الْحَدَثَ الثَّانِيَ",
+              "اِخْتَرِ الْحَدَثَ الثَّالِثَ"
+            ];
+            slot.innerHTML =
+              '<span class="slot-num">' +
+              arabicDigits[i] +
+              '</span><span class="slot-placeholder">' +
+              placeholders[i] +
+              "</span>";
+          }
+        }
+
+        stepPromptEl.textContent = stepPrompts[selectedOrder.length];
+        stepIndicatorEl.textContent = "تمّ اختيار " + selectedOrder.length + " من 3";
+      }
+
+      function showFeedback(type, message) {
+        feedbackBox.className = "feedback show " + type;
+        feedbackBox.textContent = message;
+      }
+
+      function getSocraticHint(order) {
+        hintAttempts += 1;
+        if (order[0] !== "1") {
+          return "تَلْمِيحٌ لَطِيفٌ: فَكِّرْ قَلِيلًا! هَلْ تَظْهَرُ الْوَرَقَةُ أَوْ نَسْقِي التُّرَابَ قَبْلَ أَنْ نَضَعَ الْبَذْرَةَ؟ مَا الْخُطْوَةُ الَّتِي تَبْدَأُ بِهَا الزِّرَاعَةُ؟ جَرِّبْ تَعْدِيلَ الْحَدَثِ الْأَوَّلِ.";
+        }
+        if (order[1] !== "2") {
+          return "تَلْمِيحٌ لَطِيفٌ: أَحْسَنْتَ فِي اخْتِيَارِ الْبِدَايَةِ! انْظُرْ إِلَى كَلِمَةِ «ثُمَّ»؛ مَاذَا فَعَلَتْ سَلْمَى مُبَاشَرَةً بَعْدَ وَضْعِ الْبَذْرَةِ فِي التُّرَابِ؟";
+        }
+        return "تَلْمِيحٌ لَطِيفٌ: انْظُرْ إِلَى عِبَارَةِ «بَعْدَ أَيَّامٍ»؛ مَا النَّتِيجَةُ الَّتِي رَأَتْهَا سَلْمَى فِي النِّهَايَةِ؟";
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.eventId;
+          const idx = selectedOrder.indexOf(id);
+          if (idx !== -1) {
+            selectedOrder.splice(idx, 1);
+          } else if (selectedOrder.length < 3) {
+            selectedOrder.push(id);
+          }
+          feedbackBox.className = "feedback";
+          renderState();
+        });
+      });
+
+      checkBtn.addEventListener("click", () => {
+        if (selectedOrder.length < 3) {
+          showFeedback(
+            "hint",
+            "تَلْمِيحٌ لَطِيفٌ: اِخْتَرِ الْبِطَاقَاتِ الثَّلَاثَ جَمِيعَهَا أَوَّلًا، ثُمَّ اضْغَطْ عَلَى «تَحَقَّقْ مِنْ تَرْتِيبِي»."
+          );
+          return;
+        }
+
+        const isCorrect =
+          selectedOrder[0] === "1" &&
+          selectedOrder[1] === "2" &&
+          selectedOrder[2] === "3";
+
+        if (isCorrect) {
+          cards.forEach((c) => c.classList.add("correct"));
+          showFeedback(
+            "success",
+            "أَحْسَنْتَ يَا بَطَلُ! تَرْتِيبُكَ صَحِيحٌ: بَدَأَتْ سَلْمَى بِوَضْعِ الْبَذْرَةِ، ثُمَّ سَقَتْهَا بِالْمَاءِ، وَبَعْدَ أَيَّامٍ رَأَتِ الْوَرَقَةَ الْخَضْرَاءَ الصَّغِيرَةَ."
+          );
+        } else {
+          // Socratic hint without instantly revealing the full answer
+          showFeedback("hint", getSocraticHint(selectedOrder));
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        selectedOrder = [];
+        feedbackBox.className = "feedback";
+        renderState();
+      });
+
+      printBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      teacherToggle.addEventListener("click", () => {
+        const isHidden = teacherKey.hasAttribute("hidden");
+        if (isHidden) {
+          teacherKey.removeAttribute("hidden");
+          teacherToggle.setAttribute("aria-expanded", "true");
+          teacherToggle.textContent = "إِخْفَاءُ مِفْتَاحِ الْمُعَلِّمِ";
+        } else {
+          teacherKey.setAttribute("hidden", "");
+          teacherToggle.setAttribute("aria-expanded", "false");
+          teacherToggle.textContent = "مِفْتَاحُ الْمُعَلِّمِ وَالدَّلِيلُ";
+        }
+      });
+
+      renderState();
+    })();
+  </script>
+</body>
+</html>
