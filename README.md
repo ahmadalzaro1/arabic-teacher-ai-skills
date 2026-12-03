@@ -1,10 +1,10 @@
 # مستودع مهارات المعلّم المحليّة (Teacher Skills Repository — Grades 1–3)
 
-- **المستودع المفتوح على GitHub:** `https://github.com/ahmadalzaro1/qrta-teacher-ai-skills`
-- **العرض التفاعلي المباشر (GitHub Pages):** `https://ahmadalzaro1.github.io/qrta-teacher-ai-skills/demo/salma-sequencing-offline.html`
+- **المستودع المفتوح على GitHub:** `https://github.com/ahmadalzaro1/arabic-teacher-ai-skills`
+- **العرض التفاعلي المباشر (GitHub Pages):** `https://ahmadalzaro1.github.io/arabic-teacher-ai-skills/demo/salma-sequencing-offline.html`
 - **مكتبة Tawjihi Progress (نموذج الصفوف العليا Three.js/GLSL):** `https://thesyntaxlabs.com/tawjihi/classroom/library/`
 
-مستودع عمليّ مفتوح المصدر ومصمَّم ليعمل **دون إنترنت وبخصوصية محلية كاملة (Local-First)** لمعلمي الصفوف الثلاثة الأولى (الصفوف 1–3) في أكاديمية الملكة رانيا لتدريب المعلمين (QRTA).
+مستودع عمليّ مفتوح المصدر ومصمَّم ليعمل **دون إنترنت وبخصوصية محلية كاملة (Local-First)** لمعلمي الصفوف الثلاثة الأولى (الصفوف 1–3).
 
 يُظهر هذا المستودع كيف ينتقل المعلّم من أمر عامّ من كلمة واحدة (ينتج سؤالًا خاطئًا لا يقيس الهدف) إلى **مهارة قابلة لإعادة الاستخدام (`SKILL.md`)** مع معيار تحقّق موحّد من 7 نقاط، ونشاط تفاعلي عربي (`RTL`) يعمل في ملف HTML واحد دون إنترنت ويُطبع ورقيًّا بسلاسة.
 
