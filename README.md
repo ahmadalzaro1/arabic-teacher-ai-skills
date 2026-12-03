@@ -1,6 +1,8 @@
 # مستودع مهارات المعلّم المحليّة (Teacher Skills Repository — Grades 1–3)
 
 - **المستودع المفتوح على GitHub:** `https://github.com/ahmadalzaro1/qrta-teacher-ai-skills`
+- **العرض التفاعلي المباشر (GitHub Pages):** `https://ahmadalzaro1.github.io/qrta-teacher-ai-skills/demo/salma-sequencing-offline.html`
+- **مكتبة Tawjihi Progress (نموذج الصفوف العليا Three.js/GLSL):** `https://thesyntaxlabs.com/tawjihi/classroom/library/`
 
 مستودع عمليّ مفتوح المصدر ومصمَّم ليعمل **دون إنترنت وبخصوصية محلية كاملة (Local-First)** لمعلمي الصفوف الثلاثة الأولى (الصفوف 1–3) في أكاديمية الملكة رانيا لتدريب المعلمين (QRTA).
 

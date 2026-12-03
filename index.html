@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستودع مهارات المعلّم المحليّة — QRTA (الصفوف 1–3)</title>
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --surface: #ffffff;
+      --surface-soft: #f1f7f2;
+      --ink: #1f2a24;
+      --muted: #526359;
+      --primary: #266b47;
+      --primary-dark: #1b4f34;
+      --accent: #d97724;
+      --accent-soft: #fff4e8;
+      --border: #d7e2da;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(27, 79, 52, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Zain", "Geeza Pro", "Tahoma", "Arial", sans-serif;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b4f34, #266b47);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.08rem;
+      opacity: 0.95;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card.featured {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    a.btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    a.btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    a.btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    a.btn-secondary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+    }
+
+    a.btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    a.btn-accent {
+      background: var(--accent-soft);
+      color: #7d3e07;
+      border: 2px solid #f0c99d;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+    }
+
+    .panel ul {
+      margin: 0;
+      padding-inline-start: 22px;
+    }
+
+    .panel li {
+      margin-bottom: 6px;
+    }
+
+    .panel a {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge">QRTA — الصفوف الثلاثة الأولى (1–3) · مفتوح المصدر · يعمل دون إنترنت</span>
+      <h1>مستودع مهارات المعلّم المحليّة (Teacher AI Skills)</h1>
+      <p>
+        مسار عمليّ مفتوح المصدر ومجاني 100% ينقل المعلّم من الأمر الخام إلى مهارة مقطّرة
+        (<code>SKILL.md</code>) مع المعيار الموحّد من 7 نقاط، لتوليد أنشطة عربية تفاعلية تعمل دون إنترنت وبخصوصية محلية كاملة.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card featured">
+        <div>
+          <h2>١. جرّب نشاط الصف الثاني التفاعلي مباشرةً</h2>
+          <p>
+            قصة «وَرَقَةٌ خَضْرَاءُ» (المنهاج الأردني NCCD ص 103) — نشاط ترتيب ثلاثة أحداث زمنيًا
+            مع رسومات SVG محلية، وتلميحات سقراطية لطيفة عند الخطأ، ومفتاح معلّم منفصل، ودعم طباعة ورقة العمل.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="./demo/salma-sequencing-offline.html">افتح النشاط التفاعلي (يعمل دون إنترنت)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>٢. مستودع المهارات على GitHub</h2>
+          <p>
+            تصفّح الملفات الكاملة: المهارة المقطّرة <code>SKILL.md</code>، المعيار الموحّد من 7 نقاط،
+            الأوامر الأربعة المتدرجة، مجلد السياق المحلي، ونص الفحص التلقائي <code>checks.sh</code>.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="https://github.com/ahmadalzaro1/qrta-teacher-ai-skills" target="_blank" rel="noopener">عرض المستودع على GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>٣. نموذج الصفوف العليا — Tawjihi Progress</h2>
+          <p>
+            كيف يتوسّع النهج نفسه (من HTML/SVG للصفوف 1–3 إلى Three.js وGLSL) في دروس تفاعلية عربية ثلاثية الأبعاد
+            مثل محاكاة الخلية الغلفانية ومكتبة مختبر التوجيهي.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-accent" href="https://thesyntaxlabs.com/tawjihi/classroom/library/" target="_blank" rel="noopener">مكتبة Tawjihi Progress</a>
+          <a class="btn btn-secondary" href="https://thesyntaxlabs.com/tawjihi/classroom/legacy/galvanic/" target="_blank" rel="noopener">درس الخلية الغلفانية</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>٤. مبدأ الخصوصية المحلية (Local-First)</h2>
+          <p>
+            تُقطّر المهارة مرة واحدة على نصوص منهاجية عامة أو بيانات افتراضية فقط، ثم تُشغّل مجانًا دون إنترنت
+            عبر نموذج محلي مفتوح الأوزان (Inkling-2-Mini / Qwen / Gemma عبر Ollama أو llama.cpp).
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="https://github.com/ahmadalzaro1/qrta-teacher-ai-skills/blob/main/skills/grade2-arabic-sequencing/SKILL.md" target="_blank" rel="noopener">قراءة SKILL.md</a>
+          <a class="btn btn-secondary" href="https://github.com/ahmadalzaro1/qrta-teacher-ai-skills/blob/main/rubric/unified-rubric.md" target="_blank" rel="noopener">المعيار السبعـي</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h3>روابط سريعة لمحتويات المستودع</h3>
+      <ul>
+        <li><a href="./demo/salma-sequencing-offline.html">demo/salma-sequencing-offline.html</a> — النشاط التفاعلي العربي بملف واحد (صفر روابط خارجية).</li>
+        <li><a href="https://github.com/ahmadalzaro1/qrta-teacher-ai-skills/blob/main/skills/grade2-arabic-sequencing/SKILL.md" target="_blank" rel="noopener">skills/grade2-arabic-sequencing/SKILL.md</a> — المهارة المقطّرة القابلة لإعادة الاستخدام لأي قصة في الصفوف 1–3.</li>
+        <li><a href="https://github.com/ahmadalzaro1/qrta-teacher-ai-skills/blob/main/distillation-example/checks.sh" target="_blank" rel="noopener">distillation-example/checks.sh</a> — الفحص التلقائي (7/7 معايير: RTL، صفر روابط خارجية، الأحداث الثلاثة، مفتاح المعلّم، التلميح السقراطي، والطباعة).</li>
+        <li><a href="https://github.com/ahmadalzaro1/qrta-teacher-ai-skills/tree/main/class-context-local" target="_blank" rel="noopener">class-context-local/</a> — مجلد السياق الصفّي المحلي (للاستخدام المحلي فقط؛ يحتوي على عينة افتراضية).</li>
+      </ul>
+    </section>
+
+    <footer>
+      إعداد: أحمد الزرو · مفتوح المصدر بالكامل (HTML5 / CSS3 / Vanilla JS / SVG / Local Open-Weight Models)
+    </footer>
+  </main>
+</body>
+</html>
