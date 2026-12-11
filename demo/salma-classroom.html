@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="أربعة أنشطة للصف الثاني حول قصة ورقة خضراء: القراءة الجهرية والإملاء والتشكيل وفهم القصة.">
+  <title>قصة سلمى | أنشطة القراءة والكتابة</title>
+  <link rel="stylesheet" href="./salma-classroom.css">
+  <script src="./salma-classroom.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html">مهارات المعلّم</a>
+    <header class="lesson-heading">
+      <p class="grade">الصفّ الثاني الأساسي</p>
+      <h1>وَرَقَةٌ خَضْرَاءُ</h1>
+      <p>اقرأ مع سلمى، واكتب، واضبط الحركات، ثم رتّب أحداث القصة.</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="أنشطة قصة سلمى">
+      <button type="button" role="tab" id="reading-tab" aria-controls="reading" aria-selected="true">القراءة الجهرية</button>
+      <button type="button" role="tab" id="spelling-tab" aria-controls="spelling" aria-selected="false" tabindex="-1">الإملاء</button>
+      <button type="button" role="tab" id="marks-tab" aria-controls="marks" aria-selected="false" tabindex="-1">الحركات</button>
+      <button type="button" role="tab" id="story-tab" aria-controls="story" aria-selected="false" tabindex="-1">فهم القصة</button>
+    </nav>
+
+    <section class="panel" id="reading" role="tabpanel" aria-labelledby="reading-tab" tabindex="0">
+      <h2>اِسْتَمِعْ، ثُمَّ اقْرَأْ</h2>
+      <p class="instruction">استمع إلى القصة، ثم اقرأها بصوتك. قارن قراءتك بالنصّ عند الاستماع إليها.</p>
+      <div class="passage">
+        <p>وَضَعَتْ سَلْمَى بَذْرَةً فِي التُّرَابِ.</p>
+        <p>ثُمَّ <strong>سَقَتْهَا</strong> بِقَلِيلٍ مِنَ الْمَاءِ.</p>
+        <p><strong>بَعْدَ أَيَّامٍ</strong>، رَأَتْ سَلْمَى وَرَقَةً خَضْرَاءَ صَغِيرَةً.</p>
+      </div>
+      <audio id="story-audio" controls preload="none" src="./audio/salma-story.mp3" aria-label="الاستماع إلى قراءة قصة سلمى"></audio>
+      <div class="actions">
+        <button type="button" class="primary" id="record-reading">سَجِّلْ قِرَاءَتَكَ</button>
+      </div>
+      <p class="feedback" role="status" id="reading-feedback"></p>
+      <audio id="reading-playback" controls hidden aria-label="الاستماع إلى تسجيل قراءتك"></audio>
+      <p class="small">يبقى تسجيل هذا النشاط في تبويب المتصفّح.</p>
+      <details>
+        <summary>للمعلّم</summary>
+        <p>استمع مع التلميذ إلى كلمة «سَقَتْهَا»، واطلب منه إعادة قراءتها مع الانتباه إلى السكون على التاء. يمكن عرض التفريغ الآلي للمراجعة المشتركة عند تشغيل نموذج التشكيل محليًا.</p>
+        <a href="./salma-tashkeel.html">عرض التشكيل من الصوت</a>
+      </details>
+    </section>
+
+    <section class="panel" id="spelling" role="tabpanel" aria-labelledby="spelling-tab" tabindex="0" hidden>
+      <p class="step" id="spelling-step"></p>
+      <h2>اِسْتَمِعْ وَاكْتُبْ</h2>
+      <p class="instruction">اسمع الكلمة واكتبها. يكفي أن تكتب الحروف.</p>
+      <div class="actions">
+        <button class="secondary" type="button" id="play-spelling">اِسْتَمِعْ إِلَى الْكَلِمَةِ</button>
+      </div>
+      <form id="spelling-form" autocomplete="off">
+        <label for="spelling-answer">اُكْتُبِ الْكَلِمَةَ</label>
+        <input id="spelling-answer" type="text" lang="ar" dir="rtl" spellcheck="false" autocorrect="off" maxlength="24">
+        <div class="actions">
+          <button type="submit" class="primary" id="check-spelling">تَحَقَّقْ</button>
+          <button type="button" class="secondary" id="next-spelling" hidden>الْكَلِمَةُ التَّالِيَةُ</button>
+        </div>
+      </form>
+      <p class="feedback" role="status" id="spelling-feedback"></p>
+      <details>
+        <summary>للمعلّم</summary>
+        <p>تدرّب الكلمات الثلاث على التاء المربوطة والألف المقصورة وكتابة «الـ» مع الحرف الشمسي. يمكن أن يملي المعلّم الكلمات بصوته إذا تعذّر تشغيل المقطع.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="marks" role="tabpanel" aria-labelledby="marks-tab" tabindex="0" hidden>
+      <p class="step" id="marks-step"></p>
+      <h2>اِخْتَرِ الْحَرَكَةَ</h2>
+      <p class="instruction">اسمع الجملة، ثم اختر حركة الحرف المطلوب.</p>
+      <button class="secondary" type="button" id="play-marks">اِسْتَمِعْ إِلَى الْجُمْلَةِ</button>
+      <div class="word-card">
+        <p class="word" id="marks-word"></p>
+        <p id="marks-question"></p>
+      </div>
+      <div class="choices" id="marks-options" role="group" aria-labelledby="marks-question"></div>
+      <p class="feedback" role="status" id="marks-feedback"></p>
+      <button type="button" class="secondary" id="next-marks" hidden>الْكَلِمَةُ التَّالِيَةُ</button>
+      <details>
+        <summary>للمعلّم</summary>
+        <p>شغّل الجملة كاملةً قبل اختيار الحركة. بعد الإجابة، اطلب من التلميذ أن يقرأ الكلمة داخل الجملة.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="story" role="tabpanel" aria-labelledby="story-tab" tabindex="0" hidden>
+      <h2>مَاذَا حَدَثَ أَوَّلًا؟</h2>
+      <p class="instruction">رتّب أحداث القصة، ثم بيّن أيّ كلمة ساعدتك على معرفة ترتيبها.</p>
+      <button class="secondary" type="button" id="play-sequence">اِسْتَمِعْ إِلَى الْقِصَّةِ</button>
+      <div class="sequence-layout">
+        <div>
+          <h3 id="sequence-cards-label">بِطَاقَاتُ الْأَحْدَاثِ</h3>
+          <div class="event-options" id="sequence-cards" role="group" aria-labelledby="sequence-cards-label"></div>
+        </div>
+        <div>
+          <h3 id="sequence-order-label">تَرْتِيبُكَ</h3>
+          <ol class="ordered-events" id="sequence-order" aria-labelledby="sequence-order-label"></ol>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" id="check-sequence">تَحَقَّقْ مِنْ تَرْتِيبِكَ</button>
+        <button class="secondary" type="button" id="undo-sequence" disabled>تَرَاجَعْ عَنِ الْبِطَاقَةِ الْأَخِيرَةِ</button>
+        <button class="secondary" type="button" id="reset-sequence">اِبْدَأْ مِنْ جَدِيدٍ</button>
+      </div>
+      <p class="feedback" role="status" id="sequence-feedback"></p>
+      <section id="sequence-reason" aria-labelledby="sequence-reason-label" hidden>
+        <h3 id="sequence-reason-label">أَيُّ عِبَارَتَيْنِ تُسَاعِدَانِكَ فِي مَعْرِفَةِ التَّرْتِيبِ؟</h3>
+        <div class="choices" id="sequence-evidence" role="group" aria-labelledby="sequence-reason-label">
+          <button type="button">بَذْرَةٌ وَوَرَقَةٌ</button>
+          <button type="button" data-correct="true">ثُمَّ وَبَعْدَ أَيَّامٍ</button>
+          <button type="button">فِي التُّرَابِ وَبِالْمَاءِ</button>
+        </div>
+        <p class="feedback" role="status" id="reason-feedback"></p>
+      </section>
+      <p><a href="./salma-sequencing-offline.html">عرض نشاط الترتيب المصوَّر ومفتاح المعلّم</a></p>
+      <details>
+        <summary>للمعلّم</summary>
+        <p>اسأل التلميذ كيف عرف ترتيب الأحداث. ابحث عن الاستدلال بـ«ثُمَّ» و«بَعْدَ أَيَّامٍ»، وشجّعه على قراءة الجملة التي تدعم إجابته.</p>
+      </details>
+    </section>
+
+    <noscript><p>شغّل JavaScript لاستخدام الإملاء والحركات والتنقّل بين الأنشطة. <a href="./salma-sequencing-offline.html">افتح نشاط الترتيب</a>.</p></noscript>
+    <footer>قصة «وَرَقَةٌ خَضْرَاءُ» من المنهاج الأردني، ص. ١٠٣. المقاطع الصوتية مولّدة اصطناعيًا.</footer>
+  </main>
+</body>
+</html>
