@@ -73,6 +73,18 @@ To open the interactive activity offline, double-click `demo/salma-sequencing-of
   2. إجراء جولات تجريب صفيّ (Classroom Pilot Feedback) مع معلمي الصفوف 1–3 لفحص سهولة القراءة والتشكيل وتوقيت النشاط داخل الحصة.
   3. توثيق ملاحظات المعلمين وتحسين قوالب التمايز والطباعة الورقية بناءً على التغذية الراجعة الميدانية.
 
+## تجربة التشكيل بالصوت على جهازك
+
+[عرض قصة سلمى](https://ahmadalzaro1.github.io/arabic-teacher-ai-skills/demo/salma-tashkeel.html) يضمّ قراءة اصطناعية ونتيجة اختبارها. لتجربة صوتك، شغّل الخادم المحلي بعد تنزيل أوزان [NAMAA Tashkeel-3 Nano](https://huggingface.co/NAMAA-Space/Cohere-Speech-Tashkeel-3-Nano). يتطلب الإعداد الأول اتصالًا بالإنترنت ونحو ١ غيغابايت لأوزان النموذج، إضافةً إلى مكتبات Python.
+
+```bash
+python -m pip install "transformers>=5.27,<6" torch numpy
+hf download NAMAA-Space/Cohere-Speech-Tashkeel-3-Nano --local-dir ./model
+python demo/serve_tashkeel.py --model-dir ./model
+```
+
+افتح [صفحة التسجيل المحلية](http://127.0.0.1:8767/demo/salma-tashkeel.html) واسمح باستخدام الميكروفون. اقرأ جملة قصيرة، ثم أوقف التسجيل لعرض النصّ المشكول. يمكن تنزيل NAMAA-Space/Cohere-Speech-Tashkeel-3 بدلًا من Nano لاستخدام النموذج الكامل (نحو ٤٫٣ غيغابايت). يعمل التفريغ على الجهاز بعد تنزيل النموذج، ويظهر النصّ بعد اكتمال معالجة المقطع. الصوت يبقى في ذاكرة الجهاز ولا يُرفع إلى خدمة خارجية. يمكن إيقاف الخادم باستخدام `Ctrl+C`.
+
 ## الترخيص (License)
 
 هذا المستودع مفتوح المصدر بموجب **رخصة MIT** — انظر ملف [`LICENSE`](./LICENSE) (الخط العربي `Zain` مرفق بموجب رخصة الخطوط المفتوحة `OFL.txt` داخل `fonts/zain/`).
