@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mimetypes import guess_type
 from pathlib import Path
 import traceback
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import numpy as np
 import torch
@@ -16,8 +16,17 @@ SAMPLE_RATE = 16_000
 MAX_BYTES = 31 * SAMPLE_RATE * 4
 
 
-def make_handler(model, processor, origin):
-    model_name = "Tashkeel-3 Nano" if model.num_parameters() < 1_000_000_000 else "Tashkeel-3"
+def load_model(path, device):
+    print(f"Loading {path} on {device}…", flush=True)
+    processor = AutoProcessor.from_pretrained(path, local_files_only=True)
+    model = AutoModelForSpeechSeq2Seq.from_pretrained(
+        path, local_files_only=True, dtype=torch.float32, attn_implementation="eager"
+    ).to(device).eval()
+    label = "Tashkeel-3 Nano" if model.num_parameters() < 1_000_000_000 else "Tashkeel-3"
+    return model, processor, label
+
+
+def make_handler(models, origin):
     class Handler(BaseHTTPRequestHandler):
         def send(self, code, body, content_type):
             self.send_response(code)
@@ -42,7 +51,7 @@ def make_handler(model, processor, origin):
                 self.end_headers()
                 return
             if route == "/api/status":
-                return self.reply(200, ready=True, model=model_name)
+                return self.reply(200, models=[{"id": key, "label": entry[2]} for key, entry in models.items()])
             file = ROOT / route.lstrip("/")
             if (
                 (route != "/index.html" and not route.startswith(("/demo/", "/fonts/")))
@@ -53,12 +62,17 @@ def make_handler(model, processor, origin):
             self.send(200, file.read_bytes(), guess_type(file.name)[0] or "application/octet-stream")
 
         def do_POST(self):
-            if self.path != "/api/transcribe":
+            route = urlsplit(self.path)
+            if route.path != "/api/transcribe":
                 return self.reply(404, error="Route not found.")
             if self.headers.get("Host") != urlsplit(origin).netloc or self.headers.get("Origin") != origin:
                 return self.reply(403, error="Recording requests must come from the local demo.")
             if self.headers.get_content_type() != "application/octet-stream":
                 return self.reply(415, error="Expected 16 kHz audio samples.")
+            name = parse_qs(route.query).get("model", [next(iter(models))])[0]
+            if name not in models:
+                return self.reply(400, error="The requested model is not loaded.")
+            model, processor, _ = models[name]
             length = self.headers.get("Content-Length", "")
             if not length.isascii() or not length.isdecimal() or len(length) > 8:
                 return self.reply(400, error="Invalid audio length.")
@@ -95,17 +109,16 @@ def make_handler(model, processor, origin):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", required=True, type=Path)
+    parser.add_argument("--nano-model-dir", type=Path, help="Optional second checkpoint for the model picker.")
     parser.add_argument("--port", type=int, default=8767)
     parser.add_argument("--device", choices=["cpu", "mps"])
     args = parser.parse_args()
     device = args.device or ("mps" if torch.backends.mps.is_available() else "cpu")
-    print(f"Loading {args.model_dir} on {device}…", flush=True)
-    processor = AutoProcessor.from_pretrained(args.model_dir, local_files_only=True)
-    model = AutoModelForSpeechSeq2Seq.from_pretrained(
-        args.model_dir, local_files_only=True, dtype=torch.float32, attn_implementation="eager"
-    ).to(device).eval()
+    models = {"primary": load_model(args.model_dir, device)}
+    if args.nano_model_dir:
+        models["nano"] = load_model(args.nano_model_dir, device)
     origin = f"http://127.0.0.1:{args.port}"
-    with HTTPServer(("127.0.0.1", args.port), make_handler(model, processor, origin)) as http:
+    with HTTPServer(("127.0.0.1", args.port), make_handler(models, origin)) as http:
         print(f"Ready at {origin}/demo/salma-tashkeel.html", flush=True)
         http.serve_forever()
 

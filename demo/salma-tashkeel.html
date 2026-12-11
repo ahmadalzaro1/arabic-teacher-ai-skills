@@ -44,6 +44,9 @@
     footer { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
     #salma-live { margin-block-end: 1rem; }
     .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: .65rem; }
+    .model-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-block: .7rem; }
+    select { font: inherit; border: 1px solid var(--border); border-radius: .45rem; color: var(--ink); background: white; }
+    #reading-draft { color: var(--muted); border-inline-start: 3px dashed var(--border); padding-inline-start: .55rem; }
     button {
       font: inherit;
       font-weight: 700;
@@ -59,7 +62,7 @@
     #reading-title { margin: 0; color: var(--accent); font-size: 1.05rem; }
     @media (max-width: 40rem) { .comparison { grid-template-columns: 1fr; } }
   </style>
-  <script src="./salma-tashkeel-live.js" defer></script>
+  <script type="module" src="./salma-tashkeel-live.js"></script>
 </head>
 <body>
   <main>
@@ -77,16 +80,18 @@
     <section class="card" id="salma-live" aria-labelledby="salma-live-title" hidden>
       <h2 id="salma-live-title">اقرأ بصوتك وشاهد التشكيل</h2>
       <p class="passage">وَضَعَتْ سَلْمَى بَذْرَةً فِي التُّرَابِ. ثُمَّ سَقَتْهَا بِقَلِيلٍ مِنَ الْمَاءِ. بَعْدَ أَيَّامٍ، رَأَتْ سَلْمَى وَرَقَةً خَضْرَاءَ صَغِيرَةً.</p>
-      <p class="note">اقرأ جملة أو القصة كاملة. يظهر النصّ بعد إيقاف التسجيل. يعمل نموذج <bdi id="reading-model" lang="en"></bdi> على هذا الجهاز، ويبقى صوتك عليه.</p>
+      <p class="note">اقرأ جملة أو القصة كاملة. يظهر النصّ أثناء القراءة وبعد الوقفات القصيرة. قد تتغيّر المسوّدة حتى يكتمل المقطع. يبقى صوتك على هذا الجهاز.</p>
+      <div class="model-choice"><label for="reading-model">النموذج</label><select id="reading-model" lang="en" dir="ltr" disabled></select></div>
       <div class="actions">
-        <button type="button" id="record" disabled>ابدأ التسجيل</button>
-        <button type="button" id="stop" disabled>أوقف التسجيل وفرّغه</button>
-        <button type="button" id="example" disabled>فرّغ القراءة الاصطناعية الآن</button>
+        <button type="button" id="record" disabled>ابدأ القراءة</button>
+        <button type="button" id="stop" disabled>أنهِ القراءة</button>
+        <button type="button" id="example" disabled>جرّب القراءة الاصطناعية</button>
       </div>
       <p id="recording-status" class="note" role="status"></p>
       <section id="reading-result" aria-labelledby="reading-title" hidden>
         <h3 id="reading-title">النصّ المشكول</h3>
         <p id="reading-text" class="passage"></p>
+        <p id="reading-draft" class="passage" aria-label="مسوّدة قابلة للتحديث" hidden></p>
       </section>
     </section>
     <section class="comparison" aria-label="مقارنة التفريغ الآلي بنص النشاط">
