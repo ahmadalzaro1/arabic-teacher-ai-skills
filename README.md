@@ -1,5 +1,8 @@
 # مستودع مهارات المعلّم المحليّة (Teacher Skills Repository — Grades 1–3)
 
+**تَشْكِيل | تدريب القراءة الجهرية** · [جرّب الاستماع وإعادة القراءة](https://ahmadalzaro1.github.io/arabic-teacher-ai-skills/demo/replay/replay.html) · [شغّل التشكيل وتوقيت الكلمات محليًا](reading/README.md) · [تجربة الحركات](reading/PILOT.md)
+
+
 - **المستودع المفتوح على GitHub:** `https://github.com/ahmadalzaro1/arabic-teacher-ai-skills`
 - **العرض التفاعلي المباشر (GitHub Pages):** `https://ahmadalzaro1.github.io/arabic-teacher-ai-skills/demo/salma-sequencing-offline.html`
 - **مكتبة Tawjihi Progress (نموذج الصفوف العليا Three.js/GLSL):** `https://thesyntaxlabs.com/tawjihi/classroom/library/`

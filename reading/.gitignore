@@ -1,0 +1,8 @@
+models/
+recordings/
+test-recordings/
+.venv/
+__pycache__/
+*.csv
+*.mp4
+*.webm

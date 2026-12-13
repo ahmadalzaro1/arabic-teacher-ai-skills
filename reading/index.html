@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تَشْكِيل | وَرَقَةٌ خَضْرَاءُ</title>
+<link rel="icon" href="data:,"><link rel="preload" href="/zain.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 52 50" width="36" height="36" aria-hidden="true"><rect width="52" height="50" rx="14" fill="#115445"/><g stroke="#ffedb9" stroke-width="4" stroke-linecap="round"><path d="M12 23v6m9-14v20m10-15v10m9-6v2"/><path d="M29 12l8-3" stroke="#dcaa52"/></g></svg>تَشْكِيل</div>
+<div id="booknav" aria-label="صفحات القراءة">
+<button id="prevPage" aria-label="الصفحة السابقة" title="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+<span id="pageNo"></span>
+<button id="nextPage" aria-label="الصفحة التالية" title="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+</div>
+<nav>
+<button id="home" hidden>العودة إلى القصة</button>
+<button id="options" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h3m4 0h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>خيارات</button>
+<button id="full" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</nav>
+</header>
+<main id="lesson">
+<article class="page">
+<h1 id="title"></h1>
+<div id="ref"></div>
+<div class="bottom">
+<div class="controls">
+<button id="mic" class="primary">
+<svg viewBox="0 0 24 24" class="start"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+<svg viewBox="0 0 24 24" class="end"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>
+<span id="micLabel">أَبْدَأُ الْقِرَاءَةَ</span></button>
+<div id="live" hidden><div class="bars" aria-hidden="true"></div><span dir="ltr" id="seconds"></span></div>
+<div id="playback"><button id="hear" hidden><svg viewBox="0 0 24 24"><path d="M5 9h3l5-4v14l-5-4H5zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span></span></button><small id="source" hidden>مثال بصوت اصطناعي</small></div>
+</div>
+<div class="rowListen"><p role="status" id="state"></p><button id="nearby" hidden>أسمع المقطع</button></div>
+</div>
+</article>
+<aside>
+<img id="picture" alt="سلمى تسقي نبتةً صغيرةً" width="500" height="500" fetchpriority="high" src="/salma.svg">
+<section id="answer" aria-live="polite" aria-atomic="true" hidden>
+<h2 id="prompt"></h2>
+<div id="pair"></div>
+<div class="pager" hidden>
+<button id="previous">السَّابِق</button><span id="position" dir="rtl"></span>
+<button id="next">التَّالِي<svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+</div>
+</section>
+</aside>
+</main>
+<dialog id="settings" aria-labelledby="settingTitle">
+<div class="spread"><h2 id="settingTitle">خيارات القراءة</h2><button id="close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<label>القصة<select id="choice"><option>وَرَقَةٌ خَضْرَاءُ</option><option>قَلِيلٌ مِنَ الْمَاءِ</option><option>قِصَّةٌ قَصِيرَةٌ</option><option>فِي الْحَدِيقَةِ</option><option>نصّي</option></select></label>
+<p id="provenance"></p>
+<div id="edit" hidden><textarea rows="3" maxlength="1500" id="custom" aria-label="نصّ مشكول" placeholder="اكتب نصًّا قصيرًا مع الحركات"></textarea><p id="validation" role="alert"></p></div>
+<label>الصفحة<select id="look"><option value="book">كتاب مصوّر</option><option value="ruled">دفتر المدرسة</option></select></label>
+<button class="primary" id="apply">فتح الصفحة</button>
+<section id="demo"><h3>مثال بصوت اصطناعي</h3>
+<div class="buttons"><button id="clean">القراءة الأولى</button><button id="alter">قراءة مع تغيير</button><button id="repeat">تكرار وتصحيح</button></div></section>
+<section><button id="lib">تسجيلاتي</button>
+<p>تُحفظ قراءتك على هذا الجهاز. يمكنك التسجيل لمدّة تصل إلى خمس دقائق. استمع إلى التسجيل قبل اعتماد أي ملاحظة.</p></section>
+</dialog>
+<dialog id="attempts" aria-labelledby="attemptTitle">
+<div class="spread"><h2 id="attemptTitle">محاولاتي</h2><button id="dismiss" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="target"><span>في القصّة</span><strong id="expected"></strong></div>
+<div id="tries"></div>
+<p id="progress" role="status"></p>
+<button id="together" class="primary">أسمعها بالترتيب</button>
+<button id="tryContext" hidden>سماع المقطع وضبطه</button>
+</dialog>
+<dialog id="clipEditor" aria-labelledby="clipName">
+ <div class="spread"><h2 id="clipName"></h2><button id="clipClose" aria-label="إغلاق">إغلاق</button></div>
+ <p id="clipNote"></p>
+ <select id="clipSelect" aria-label="اختر المحاولة"></select>
+ <div class="buttons"><button class="primary" id="clipPlay">أسمع الكلمة</button><button id="clipAround">أسمع ما حولها</button></div>
+ <details id="clipEdit"><summary>ضبط بداية الكلمة ونهايتها</summary>
+ <output dir="ltr" id="clipDuration"></output>
+ <label>البداية<input type="range" dir="ltr" step=".005" id="clipA"></label>
+ <label>النهاية<input type="range" dir="ltr" step=".005" id="clipB"></label>
+ <div class="buttons"><button id="clipSave">حفظ التوقيت</button><button id="clipReset">التوقيت الأصلي</button></div>
+ <p>يتغيّر المقطع الذي تسمعه في هذا المتصفّح فقط. يبقى التسجيل كاملًا.</p>
+ </details>
+ <p id="clipInfo" role="status"></p>
+</dialog>
+<div id="library" hidden></div>
+<script src="/helpers.js"></script><script src="/reference.js"></script><script src="/pages.js"></script><script src="/app.js"></script>
+</body></html>
