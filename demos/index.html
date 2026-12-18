@@ -13,25 +13,45 @@ h2{font-size:clamp(18px,1.56vw,25px);margin:18px 22px}p{margin:14px 22px;color:#
 video{width:100%;display:block;background:#102e28;aspect-ratio:1.6;object-fit:contain}
 a{color:#106155;text-underline-offset:4px}article a{display:block;margin:auto 22px 18px;font-size:15px;font-weight:650}
 @media(max-width:940px){section{grid-template-columns:1fr}h1.pair{display:block}h1 span{display:block}header,footer{font-size:13px}h2{margin:15px}p{margin-inline:15px}}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:0 0 30px}.intro p{margin:0}.intro p[lang=ar]{font-size:20px}
+h1{margin-bottom:16px}
+.links,.chapters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 22px 18px}.links{justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #d5ded6}
+.links a{margin:0}.chapters{gap:6px;margin:16px 18px 0}
+.chapters button{font:600 14px system-ui;color:#175341;background:#e7f2e7;border:1px solid transparent;padding:8px 11px;border-radius:22px;cursor:pointer}
+.chapters button:hover,.chapters button:focus-visible{color:white;background:#18604e}
+small{font-size:14px;color:#305447;display:block;margin:0 22px 18px}article video{background:#102f2b}
+@media(max-width:750px){.intro{grid-template-columns:1fr;gap:10px}.links,.chapters,small{margin-inline:14px}}
 </style>
 <header><span>THE SYNTAX LABS</span><span lang="ar" dir="rtl">عمّان، الأردن</span></header>
 <main><h1 class="pair">Arabic classroom demos <span lang="ar" dir="rtl">تجارب صفية بالعربية</span></h1>
-<section aria-label="Four videos in Arabic with English on screen">
+<div class="intro"><p>English controls and explanations throughout. Turn on sound for Salma and Omar to hear the original Arabic readings. The story videos pair those recordings with a new English interface.</p><p lang="ar" dir="rtl">واجهة إنجليزية مع شرح لكل تجربة. شغّل الصوت لسماع التسجيلين الأصليين لقصّتَي سلمى وعمر. ويمكنك مشاهدة كل تجربة بواجهتها العربية الأصلية من الرابط أسفل الفيديو.</p></div>
+<section aria-label="Four classroom demos with English explanations">
 <article id="studio"><h2 class="pair">Teaching Studio<span dir="rtl" lang="ar">استوديو التعليم</span></h2>
-<video controls playsinline preload="metadata" poster="studio.jpg" aria-label="Teaching Studio" src="../videos/Teaching-Studio-AR-EN.mp4"></video>
-<p>What happens when the circuit opens? Explore a galvanic cell, enzyme action, muscle contraction, cell division and light passing through materials.</p><p lang="ar" dir="rtl">ماذا يحدث عند فتح الدارة؟ شاهد الخلية الجلفانية، وعمل الإنزيم، وانقباض العضلة، والانقسام المتساوي، ومرور الضوء عبر المواد.</p>
-<a href="../videos/Teaching-Studio-AR-EN.mp4">Open video · <span lang="ar" dir="rtl">افتح الفيديو</span> ↗</a></article>
+<video controls playsinline preload="metadata" poster="studio-en.jpg" aria-label="Teaching Studio" src="../videos/Teaching-Studio-English.mp4"></video>
+<div class="chapters" aria-label="Jump to a scene"><button type="button" data-time="0">Circuit</button><button type="button" data-time="18">Muscle</button><button type="button" data-time="36">Enzyme</button><button type="button" data-time="54">Mitosis</button><button type="button" data-time="72">Light</button></div>
+<p>What happens when the circuit opens? Explore a galvanic cell, muscle contraction, enzyme action, cell division and light passing through materials.</p><p lang="ar" dir="rtl">ماذا يحدث عند فتح الدارة؟ شاهد الخلية الجلفانية، وانقباض العضلة، وعمل الإنزيم، والانقسام المتساوي، ومرور الضوء عبر المواد.</p>
+<small>Teaching Studio · Five interactive science simulations. Silent video.</small><div class="links"><a href="../videos/Teaching-Studio-English.mp4">English interface ↗</a><a href="../videos/Teaching-Studio-AR-EN.mp4">Original · <span lang="ar" dir="rtl">النسخة العربية</span> ↗</a></div></article>
 <article id="search"><h2 class="pair">EmbeddingGemma 2<span dir="rtl" lang="ar">البحث في المنهاج</span></h2>
-<video controls playsinline preload="metadata" poster="search.jpg" aria-label="EmbeddingGemma 2" src="../videos/EmbeddingGemma-2-AR-EN.mp4"></video>
+<video controls playsinline preload="metadata" poster="search-en.jpg" aria-label="EmbeddingGemma 2" src="../videos/EmbeddingGemma-2-English.mp4"></video>
+<div class="chapters" aria-label="Jump to a scene"><button type="button" data-time="0">Question</button><button type="button" data-time="6.5">Results</button><button type="button" data-time="12.5">Translation</button><button type="button" data-time="19.65">Animation</button></div>
 <p>Ask how a muscle contracts. A local search across 24 Jordanian textbooks finds page 60 of the biology book. Open the linked note and animation.</p><p lang="ar" dir="rtl">كيف تنقبض العضلة الهيكلية؟ يقود البحث المحلي في ٢٤ كتابًا مدرسيًا أردنيًا إلى صفحة ٦٠ من كتاب الأحياء، ومنها إلى شرح مرتبط بالصفحة ورسم متحرك.</p>
-<a href="../videos/EmbeddingGemma-2-AR-EN.mp4">Open video · <span lang="ar" dir="rtl">افتح الفيديو</span> ↗</a></article>
+<small>EmbeddingGemma 2 · Local search with a linked teaching note and animation. Silent video.</small><div class="links"><a href="../videos/EmbeddingGemma-2-English.mp4">English interface ↗</a><a href="../videos/EmbeddingGemma-2-AR-EN.mp4">Original · <span lang="ar" dir="rtl">النسخة العربية</span> ↗</a></div></article>
 <article id="salma"><h2 class="pair">Salma · A Green Leaf<span dir="rtl" lang="ar">سلمى · ورقة خضراء</span></h2>
-<video controls playsinline preload="metadata" poster="salma.jpg" aria-label="Salma · A Green Leaf" src="../videos/Salma-AR-EN.mp4"></video>
+<video controls playsinline preload="metadata" poster="salma-en.jpg" aria-label="Salma · A Green Leaf" src="../videos/Salma-English.mp4"></video>
+<div class="chapters" aria-label="Jump to a scene"><button type="button" data-time="0">Story</button><button type="button" data-time="35.3">ba or bi?</button><button type="button" data-time="44.7">Word endings</button></div>
 <p>Replay a word from Salma’s story. Listen for the difference between بَ (ba) and بِ (bi). The teacher decides what to practise next.</p><p lang="ar" dir="rtl">أعِد الاستماع إلى كلمة من قصة سلمى. ما الفرق بين بَ وبِ؟ يختار المعلّم ما يحتاج الطالب إلى التدرب عليه.</p>
-<a href="../videos/Salma-AR-EN.mp4">Open video · <span lang="ar" dir="rtl">افتح الفيديو</span> ↗</a></article>
+<small>NAMAA Tashkeel-3 Full · Arabic vowel marks. Cohere Transcribe 2 Nano · Word timing for replay. Both run locally after setup.</small><div class="links"><a href="../videos/Salma-English.mp4">English interface ↗</a><a href="../videos/Salma-AR-EN.mp4">Original · <span lang="ar" dir="rtl">النسخة العربية</span> ↗</a></div></article>
 <article id="omar"><h2 class="pair">Omar Visits the Moon<span dir="rtl" lang="ar">عمر يزور القمر</span></h2>
-<video controls playsinline preload="metadata" poster="omar.jpg" aria-label="Omar Visits the Moon" src="../videos/Omar-AR-EN.mp4"></video>
-<p>Who went with Omar? Replay the sentence, compare what you heard with the text and check your answer.</p><p lang="ar" dir="rtl">مَن رافق عمر في رحلته؟ أعِد الاستماع إلى الجملة وقارن ما سمعته بالنص ثم تحقّق من إجابتك.</p>
-<a href="../videos/Omar-AR-EN.mp4">Open video · <span lang="ar" dir="rtl">افتح الفيديو</span> ↗</a></article>
+<video controls playsinline preload="metadata" poster="omar-en.jpg" aria-label="Omar Visits the Moon" src="../videos/Omar-English.mp4"></video>
+<div class="chapters" aria-label="Jump to a scene"><button type="button" data-time="0">Story</button><button type="button" data-time="51">Father or mother?</button><button type="button" data-time="57.7">Vowels</button><button type="button" data-time="69.8">Listen again</button></div>
+<p>Who went with Omar? The story says “his father”. Listen for the extra t sound in the recording that changes the word to “his mother”.</p><p lang="ar" dir="rtl">مَن رافق عمر في رحلته؟ أعِد الاستماع إلى الجملة وقارن ما سمعته بالنص ثم تحقّق من إجابتك.</p>
+<small>The same two local models support word replay. The teacher decides what needs practice.</small><div class="links"><a href="../videos/Omar-English.mp4">English interface ↗</a><a href="../videos/Omar-AR-EN.mp4">Original · <span lang="ar" dir="rtl">النسخة العربية</span> ↗</a></div></article>
 </section></main>
-<footer><span>Ahmad Alzaro · Amman, Jordan</span><span lang="ar" dir="rtl">الصوت في قصّتَي سلمى وعمر فقط</span><span>Audio on Salma and Omar only</span></footer></html>
+<footer><span>Ahmad Alzaro · Amman, Jordan</span><span lang="ar" dir="rtl">الصوت في قصّتَي سلمى وعمر فقط</span><span>Audio on Salma and Omar only</span></footer><script>
+for(const button of document.querySelectorAll('button[data-time]'))button.onclick=()=>{
+ const v=button.closest('article').querySelector('video');
+ for(const other of document.querySelectorAll('video'))if(other!==v)other.pause();
+ v.currentTime=Number(button.dataset.time);v.play().catch(()=>v.focus())
+}
+</script></html>
